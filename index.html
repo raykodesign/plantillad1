@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@usuario • 1337</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="scanlines"></div>
+    
+    <div id="enter-screen">
+        <div class="enter-content">
+            <p id="enter-text">click to enter...</p>
+        </div>
+    </div>
+
+    <video autoplay muted loop id="bg-video">
+        <source src="https://cdn.pixabay.com/video/2020/05/25/40131-424075253_tiny.mp4" type="video/mp4">
+    </video>
+
+    <main id="main-content" class="hidden">
+        
+        <div class="glass-card" id="profile-card">
+            <div class="profile-header">
+                <img src="https://xatimg.com/image/XM1JDOkw9kWY.jpg" alt="pfp" class="pfp">
+                <div class="username-box">
+                    <h1 id="main-name" class="glitch-name">Zaira</h1>
+                    <span id="main-uid" class="uid">190019</span>
+                </div>
+            </div>
+
+            <div class="bio-text">
+                <p id="typing-text"></p><span class="cursor">_</span>
+            </div>
+
+            <div class="menu-buttons">
+                <button class="btn-minimal" onclick="btnEffect(this); openModal('gallery-modal')">gallery</button>
+                <button class="btn-minimal" onclick="btnEffect(this); openModal('friends-modal')">friends</button>
+                <button class="btn-minimal" onclick="btnEffect(this); openModal('music-modal')">music</button>
+            </div>
+
+            <div class="social-links">
+                <a href="#" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" target="_blank"><i class="fa-brands fa-steam"></i></a>
+            </div>
+        </div>
+
+        <div id="gallery-modal" class="modal hidden-modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('gallery-modal')">&times;</span>
+                <h3>// GALLERY</h3>
+                <div class="carousel-container">
+                    <button class="nav-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+                    <img class="slide active" src="https://i.pinimg.com/564x/cf/e6/89/cfe689843653139360810777e382875b.jpg" alt="img1">
+                    <img class="slide" src="https://i.pinimg.com/564x/d8/d5/43/d8d5435d644781512760233e70d4c18f.jpg" alt="img2">
+                    <img class="slide" src="https://i.pinimg.com/564x/8a/a5/4e/8aa54e9990176b625b12850388d01712.jpg" alt="img3">
+                    <button class="nav-btn next" onclick="changeSlide(1)">&#10095;</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="friends-modal" class="modal hidden-modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('friends-modal')">&times;</span>
+                <h3>// HOMIES</h3>
+                <div class="friend-list">
+                    <a href="#" class="friend-item">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="f1">
+                        <span>Zkye</span>
+                    </a>
+                    <a href="#" class="friend-item">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="f2">
+                        <span>Ghost</span>
+                    </a>
+                    <a href="#" class="friend-item">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="f3">
+                        <span>Raven</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="music-modal" class="modal hidden-modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('music-modal')">&times;</span>
+                <h3>// PLAYER</h3>
+                <div class="music-card">
+                    <div class="vinyl-record" id="vinyl">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="song-info">
+                        <h4 id="song-title">Loading...</h4>
+                        <p id="song-artist">...</p>
+                        
+                        <div class="music-controls">
+                            <button onclick="prevSong()"><i class="fas fa-backward"></i></button>
+                            <button onclick="togglePlay()"><i class="fas fa-play" id="play-icon"></i></button>
+                            <button onclick="nextSong()"><i class="fas fa-forward"></i></button>
+                        </div>
+
+                        <div class="fake-bar">
+                            <div class="fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <audio id="audio" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
